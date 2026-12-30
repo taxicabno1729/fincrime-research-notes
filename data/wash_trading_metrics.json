@@ -1,0 +1,257 @@
+{
+  "provenance": {
+    "source_repo": "https://github.com/taxicabno1729/wash-trading-detector",
+    "source_commit": "a414a23",
+    "source_file": "results.json",
+    "extracted_on": "2026-12-30",
+    "method": "scripts/extract_wash_metrics.py (stdlib only); no new market data fetched",
+    "note": "Snapshot of the committed wash-trading-detector artifact; all figures in this notes repo derive from this file."
+  },
+  "dataset": {
+    "pairs": [
+      "ADAUSDT",
+      "LINKUSDT",
+      "SOLUSDT"
+    ],
+    "date_range": [
+      "2026-12-20",
+      "2026-12-24"
+    ],
+    "windows": 360,
+    "real_trades": 929554,
+    "injected_trades": 33026,
+    "windows_injected": 129,
+    "injected_rate": 0.3583,
+    "episodes": 465,
+    "train": {
+      "dates": [
+        "2026-12-20",
+        "2026-12-22"
+      ],
+      "windows": 216,
+      "injected": 79,
+      "injected_rate": 0.3657
+    },
+    "test": {
+      "dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "windows": 144,
+      "injected": 50,
+      "injected_rate": 0.3472
+    }
+  },
+  "indicators": [
+    {
+      "key": "self_match_rate",
+      "label": "Self-match rate",
+      "description": "Adjacent opposite-side same-size trades within 2 s, per adjacent pair",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.7922,
+      "test_auc": 0.8611
+    },
+    {
+      "key": "round_lot_share",
+      "label": "Round-lot share",
+      "description": "Share of quantities equal to m*10^k with m in {1, 2, 2.5, 5}",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.9624,
+      "test_auc": 0.844
+    },
+    {
+      "key": "size_entropy",
+      "label": "Size entropy",
+      "description": "Normalized Shannon entropy of trade sizes (0..1)",
+      "direction_from_train": "lower_in_wash",
+      "train_auc": 0.6602,
+      "test_auc": 0.6794
+    },
+    {
+      "key": "benford_mad",
+      "label": "Benford MAD",
+      "description": "First-digit Benford mean absolute deviation (higher = worse fit)",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.6031,
+      "test_auc": 0.6326
+    },
+    {
+      "key": "duplicate_size_share",
+      "label": "Duplicate-size share",
+      "description": "Share of trades in size values occurring at least 5 times in the hour",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.6122,
+      "test_auc": 0.6217
+    },
+    {
+      "key": "flow_price_decoupling",
+      "label": "Flow-price decoupling",
+      "description": "(1 - |ofi|) * (1 - min(1, |return| / 0.01)): balanced flow with a flat price",
+      "direction_from_train": "lower_in_wash",
+      "train_auc": 0.5643,
+      "test_auc": 0.5951
+    },
+    {
+      "key": "benford_chi2",
+      "label": "Benford chi-square",
+      "description": "First-digit Benford chi-square on trade quantities (higher = worse Benford fit)",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.5635,
+      "test_auc": 0.5581
+    },
+    {
+      "key": "ofi_abs",
+      "label": "Order-flow imbalance",
+      "description": "|taker-buy quote volume - taker-sell quote volume| / total quote volume",
+      "direction_from_train": "lower_in_wash",
+      "train_auc": 0.5192,
+      "test_auc": 0.5017
+    },
+    {
+      "key": "volume_price_ratio",
+      "label": "Volume / price ratio",
+      "description": "Hourly quote volume / (|log return| + 0.002); pair-normalized by train median in the model",
+      "direction_from_train": "higher_in_wash",
+      "train_auc": 0.5158,
+      "test_auc": 0.4653
+    }
+  ],
+  "best_single_on_train": {
+    "name": "round_lot_share",
+    "train_auc": 0.9624,
+    "test_auc": 0.844
+  },
+  "composite": {
+    "type": "logistic_regression (sklearn, C=1.0, standardized transformed features)",
+    "train": {
+      "roc_auc": 0.9808,
+      "pr_auc": 0.9599,
+      "at_f1_threshold": {
+        "threshold": 0.403344,
+        "tp": 76,
+        "fp": 8,
+        "fn": 3,
+        "tn": 129,
+        "precision": 0.9048,
+        "recall": 0.962,
+        "f1": 0.9325,
+        "fpr": 0.0584,
+        "alerts": 84,
+        "alert_rate": 0.3889
+      },
+      "at_train_fpr1_threshold": {
+        "threshold": 0.921931,
+        "tp": 38,
+        "fp": 2,
+        "fn": 41,
+        "tn": 135,
+        "precision": 0.95,
+        "recall": 0.481,
+        "f1": 0.6387,
+        "fpr": 0.0146,
+        "alerts": 40,
+        "alert_rate": 0.1852
+      }
+    },
+    "test": {
+      "roc_auc": 0.8966,
+      "pr_auc": 0.7694,
+      "at_f1_threshold": {
+        "threshold": 0.403344,
+        "tp": 49,
+        "fp": 21,
+        "fn": 1,
+        "tn": 73,
+        "precision": 0.7,
+        "recall": 0.98,
+        "f1": 0.8167,
+        "fpr": 0.2234,
+        "alerts": 70,
+        "alert_rate": 0.4861
+      },
+      "at_train_fpr1_threshold": {
+        "threshold": 0.921931,
+        "tp": 30,
+        "fp": 10,
+        "fn": 20,
+        "tn": 84,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "fpr": 0.1064,
+        "alerts": 40,
+        "alert_rate": 0.2778
+      }
+    },
+    "thresholds": {
+      "f1_train": 0.403344,
+      "train_fpr5": 0.504419,
+      "train_fpr1": 0.921931
+    }
+  },
+  "test_by_intensity_at_f1": {
+    "light": {
+      "n": 22,
+      "flagged": 21,
+      "rate": 0.9545,
+      "label": "recall"
+    },
+    "heavy": {
+      "n": 28,
+      "flagged": 28,
+      "rate": 1.0,
+      "label": "recall"
+    },
+    "clean": {
+      "n": 94,
+      "flagged": 21,
+      "rate": 0.2234,
+      "label": "false_positive_rate"
+    }
+  },
+  "test_by_pair_at_f1": {
+    "ADAUSDT": {
+      "windows": 48,
+      "injected": 20,
+      "recall": 0.95,
+      "fpr": 0.25
+    },
+    "LINKUSDT": {
+      "windows": 48,
+      "injected": 15,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "SOLUSDT": {
+      "windows": 48,
+      "injected": 15,
+      "recall": 1.0,
+      "fpr": 0.4242
+    }
+  },
+  "error_analysis": {
+    "primary_threshold": 0.403344,
+    "train_false_positives": 8,
+    "test_false_positives": 21,
+    "test_false_negatives": 1,
+    "false_negative_detail": [
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T03:00:00Z",
+        "injection_intensity": "light",
+        "score": 0.1415,
+        "injection_trade_share": 0.0507,
+        "injection_volume_share": 0.0629
+      }
+    ]
+  },
+  "caveats": [
+    "Labels describe synthetic wash episodes injected into real trades, not proven market manipulation.",
+    "Injected episodes use round-lot quantities, balanced alternating sides, 1-4 s spacing and a constant price by design; real wash trading may differ, so AUCs are optimistic and indicator rankings are specific to this injection model.",
+    "Two intensity tiers exist (light 45%, heavy 55% of injected windows); recall is reported by tier because light episodes are much harder.",
+    "Benford's law assumes naturally occurring unconstrained numbers; exchange lot sizes, tick sizes and prices constrain trade quantities, so clean windows already deviate strongly from Benford (chi-square baseline is large).",
+    "volume_price_ratio has a 20 bps return floor in the denominator and is noisy when the hourly return is near zero; it is pair-normalized using train medians only.",
+    "Held-out test is small: 144 windows (3 pairs x 2 days) with ~52 injected; AUC and F1 have wide uncertainty and a single seed is used.",
+    "Windows are hourly and pair-level; wash episodes spanning hours or coordinated across pairs are outside this scope."
+  ]
+}

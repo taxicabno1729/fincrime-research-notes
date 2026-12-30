@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="928" viewBox="0 0 960 928" role="img" aria-labelledby="fig-title fig-desc">
+<title id="fig-title">From ledger facts to legal judgement</title>
+<desc id="fig-desc">Six-stage schematic showing what on-chain analytics stages can and cannot evidence; methodology only, no entity data.</desc>
+<rect width="960" height="928" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#111827">
+<text x="28" y="34" font-size="20" fill="#111827" font-weight="bold" text-anchor="start">From ledger facts to legal judgement</text>
+<text x="28" y="56" font-size="12" fill="#4b5563" font-weight="normal" text-anchor="start">What each stage can and cannot evidence. Methodology schematic only; no entity data and no allegation about any person, issuer or address.</text>
+<rect x="28" y="76" width="12" height="12" fill="#1f5f8b"/>
+<text x="46" y="87" font-size="12" fill="#111827" font-weight="normal" text-anchor="start">Fact</text>
+<rect x="178" y="76" width="12" height="12" fill="#b45309"/>
+<text x="196" y="87" font-size="12" fill="#111827" font-weight="normal" text-anchor="start">Inference</text>
+<rect x="328" y="76" width="12" height="12" fill="#2f6b3a"/>
+<text x="346" y="87" font-size="12" fill="#111827" font-weight="normal" text-anchor="start">Judgement</text>
+<rect x="28" y="118" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="118" width="7" height="104" rx="3" fill="#1f5f8b"/>
+<rect x="50" y="130" width="92" height="20" rx="4" fill="#1f5f8b"/>
+<text x="96" y="144" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Fact</text>
+<text x="156" y="144" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">1. Ledger facts</text>
+<text x="156" y="164" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence: a transaction, block time, amount and addresses recorded on a named chain at a stated</text>
+<text x="156" y="178" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">height.</text>
+<text x="156" y="194" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: who controlled an address, why funds moved, or whether a transfer breached a rule.</text>
+<line x1="480" y1="222" x2="480" y2="236" stroke="#9ca3af" stroke-width="1.5"/>
+<path d="M475 232 L480 239 L485 232" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="28" y="240" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="240" width="7" height="104" rx="3" fill="#1f5f8b"/>
+<rect x="50" y="252" width="92" height="20" rx="4" fill="#1f5f8b"/>
+<text x="96" y="266" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Fact</text>
+<text x="156" y="266" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">2. Address graph</text>
+<text x="156" y="286" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence: observed input/output links, timing and counterparties across addresses and chains.</text>
+<text x="156" y="316" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: that two addresses have the same beneficial owner; shared infrastructure can confound</text>
+<text x="156" y="330" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">links.</text>
+<line x1="480" y1="344" x2="480" y2="358" stroke="#9ca3af" stroke-width="1.5"/>
+<path d="M475 354 L480 361 L485 354" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="28" y="362" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="362" width="7" height="104" rx="3" fill="#b45309"/>
+<rect x="50" y="374" width="92" height="20" rx="4" fill="#b45309"/>
+<text x="96" y="388" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Inference</text>
+<text x="156" y="388" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">3. Clustering and attribution</text>
+<text x="156" y="408" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence (probabilistically): groups of addresses that behave like one wallet under a stated</text>
+<text x="156" y="422" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">heuristic.</text>
+<text x="156" y="438" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: legal ownership or control without corroborating off-chain records; heuristics have</text>
+<text x="156" y="452" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">false positives.</text>
+<line x1="480" y1="466" x2="480" y2="480" stroke="#9ca3af" stroke-width="1.5"/>
+<path d="M475 476 L480 483 L485 476" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="28" y="484" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="484" width="7" height="104" rx="3" fill="#b45309"/>
+<rect x="50" y="496" width="92" height="20" rx="4" fill="#b45309"/>
+<text x="96" y="510" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Inference</text>
+<text x="156" y="510" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">4. Sanctions screening</text>
+<text x="156" y="530" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence: an address, name or identifier matches a named list entry using a stated list version and</text>
+<text x="156" y="544" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">matching rule.</text>
+<text x="156" y="560" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: intent, knowledge, or that a near-name match is the designated person; list entries</text>
+<text x="156" y="574" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">change over time.</text>
+<line x1="480" y1="588" x2="480" y2="602" stroke="#9ca3af" stroke-width="1.5"/>
+<path d="M475 598 L480 605 L485 598" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="28" y="606" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="606" width="7" height="104" rx="3" fill="#b45309"/>
+<rect x="50" y="618" width="92" height="20" rx="4" fill="#b45309"/>
+<text x="96" y="632" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Inference</text>
+<text x="156" y="632" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">5. Exposure or taint analysis</text>
+<text x="156" y="652" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence: a path or proximity between an address and a flagged seed under an explicit depth and</text>
+<text x="156" y="666" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">weighting rule.</text>
+<text x="156" y="682" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: culpability, control, or that funds are &#x27;dirty&#x27;; results depend heavily on definition</text>
+<text x="156" y="696" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">and seed quality.</text>
+<line x1="480" y1="710" x2="480" y2="724" stroke="#9ca3af" stroke-width="1.5"/>
+<path d="M475 720 L480 727 L485 720" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="28" y="728" width="904" height="104" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+<rect x="28" y="728" width="7" height="104" rx="3" fill="#2f6b3a"/>
+<rect x="50" y="740" width="92" height="20" rx="4" fill="#2f6b3a"/>
+<text x="96" y="754" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Judgement</text>
+<text x="156" y="754" font-size="13" fill="#111827" font-weight="bold" text-anchor="start">6. Review and decision</text>
+<text x="156" y="774" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">Can evidence: escalation, a request for information, a block or freeze, or a report by an accountable</text>
+<text x="156" y="788" font-size="11" fill="#111827" font-weight="normal" text-anchor="start">reviewer, with legal basis.</text>
+<text x="156" y="804" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">Cannot evidence: a sanctions breach or criminal offence; automated analytics only support an accountable</text>
+<text x="156" y="818" font-size="11" fill="#4b5563" font-weight="normal" text-anchor="start">human decision.</text>
+<text x="28" y="882" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="start">Methodology schematic only. This is not an assessment of any person, exchange, issuer, token or address, and it uses no entity data.</text>
+<text x="28" y="900" font-size="10" fill="#4b5563" font-weight="normal" text-anchor="start">Fact = observable with provenance; Inference = probabilistic method output; Judgement = accountable human or legal decision.</text>
+</g></svg>

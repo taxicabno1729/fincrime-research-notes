@@ -1,0 +1,52 @@
+{
+  "note": "Methodology schematic only. This is not an assessment of any person, exchange, issuer, token or address, and it uses no entity data.",
+  "layers": {
+    "Fact": "Directly observable in a specified data source at a stated time; still subject to source completeness and decoding errors.",
+    "Inference": "A probabilistic judgement built from heuristics or models; must report method, version and error rates.",
+    "Judgement": "A legal, compliance or investigative decision by an accountable human or authority; not an automated output."
+  },
+  "stages": [
+    {
+      "id": "ledger",
+      "title": "1. Ledger facts",
+      "layer": "Fact",
+      "can_evidence": "Can evidence: a transaction, block time, amount and addresses recorded on a named chain at a stated height.",
+      "cannot_evidence": "Cannot evidence: who controlled an address, why funds moved, or whether a transfer breached a rule."
+    },
+    {
+      "id": "graph",
+      "title": "2. Address graph",
+      "layer": "Fact",
+      "can_evidence": "Can evidence: observed input/output links, timing and counterparties across addresses and chains.",
+      "cannot_evidence": "Cannot evidence: that two addresses have the same beneficial owner; shared infrastructure can confound links."
+    },
+    {
+      "id": "cluster",
+      "title": "3. Clustering and attribution",
+      "layer": "Inference",
+      "can_evidence": "Can evidence (probabilistically): groups of addresses that behave like one wallet under a stated heuristic.",
+      "cannot_evidence": "Cannot evidence: legal ownership or control without corroborating off-chain records; heuristics have false positives."
+    },
+    {
+      "id": "screen",
+      "title": "4. Sanctions screening",
+      "layer": "Inference",
+      "can_evidence": "Can evidence: an address, name or identifier matches a named list entry using a stated list version and matching rule.",
+      "cannot_evidence": "Cannot evidence: intent, knowledge, or that a near-name match is the designated person; list entries change over time."
+    },
+    {
+      "id": "exposure",
+      "title": "5. Exposure or taint analysis",
+      "layer": "Inference",
+      "can_evidence": "Can evidence: a path or proximity between an address and a flagged seed under an explicit depth and weighting rule.",
+      "cannot_evidence": "Cannot evidence: culpability, control, or that funds are 'dirty'; results depend heavily on definition and seed quality."
+    },
+    {
+      "id": "review",
+      "title": "6. Review and decision",
+      "layer": "Judgement",
+      "can_evidence": "Can evidence: escalation, a request for information, a block or freeze, or a report by an accountable reviewer, with legal basis.",
+      "cannot_evidence": "Cannot evidence: a sanctions breach or criminal offence; automated analytics only support an accountable human decision."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests (notes, references, figures, metrics, links)
+        run: python -m pytest -q
+      - name: Regenerate figures and assert committed SVG is unchanged
+        run: |
+          python scripts/build_figures.py
+          git diff --exit-code -- figures
